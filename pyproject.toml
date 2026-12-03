@@ -1,0 +1,26 @@
+[project]
+name = "fintech-mmkp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Alexander Gladkov", email = "sasagladkov273@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "pyyaml>=6.0.4",
+]
+
+[project.scripts]
+fintech-mmkp = "fintech_mmkp:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.6",
+]

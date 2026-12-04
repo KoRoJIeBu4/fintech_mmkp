@@ -2,14 +2,13 @@ T: 24
 
 init:
   b:
-    b_0: 1000000.0
+    b_0: 300000.0
     b_1: 100000.0
     b_2: 80000.0
     b_3: 60000.0
     b_4: 40000.0
     b_5: 20000.0
     b_6: 10000.0
-    b_7: 5000.0
 
   phi:
     phi_0: 0.10
@@ -28,14 +27,14 @@ init:
 
 noise:
   rho:
-    rho_0: {distribution: normal, mean: 0.0, variance: 10000.0}
-    rho_1: {distribution: normal, mean: 0.0, variance: 10000.0}
-    rho_2: {distribution: normal, mean: 0.0, variance: 10000.0}
-    rho_3: {distribution: normal, mean: 0.0, variance: 10000.0}
-    rho_4: {distribution: normal, mean: 0.0, variance: 10000.0}
-    rho_5: {distribution: normal, mean: 0.0, variance: 10000.0}
-    rho_6: {distribution: normal, mean: 0.0, variance: 10000.0}
-    rho_7: {distribution: normal, mean: 0.0, variance: 10000.0}
+    rho_0: {distribution: normal, mean: 0.0, var: 10000.0}
+    rho_1: {distribution: normal, mean: 0.0, var: 10000.0}
+    rho_2: {distribution: normal, mean: 0.0, var: 10000.0}
+    rho_3: {distribution: normal, mean: 0.0, var: 10000.0}
+    rho_4: {distribution: normal, mean: 0.0, var: 10000.0}
+    rho_5: {distribution: normal, mean: 0.0, var: 10000.0}
+    rho_6: {distribution: normal, mean: 0.0, var: 10000.0}
+    rho_7: {distribution: normal, mean: 0.0, var: 10000.0}
 
   delta_phi:
     delta_phi_1: {distribution: uniform, min: -0.001, max: 0.001}
@@ -51,7 +50,9 @@ noise:
     max: 0.001
 
 jumps:
-  times: [8, 16]
+  times:
+    delta_kappa_1: [8, 16]
+    delta_kappa_2: [8, 16]
 
   delta_kappa:
     delta_kappa_1: 0.0005

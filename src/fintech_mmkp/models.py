@@ -4,7 +4,7 @@ from typing import Any
 
 
 @dataclass(frozen=True)
-class Config:
+class ModelConfig:
     T: int
     init: dict[str, Any]
     noise: dict[str, Any]
@@ -58,14 +58,14 @@ class Config:
         if distribution == "normal":
             cls._check_keys(
                 params,
-                {"distribution", "mean", "variance"},
+                {"distribution", "mean", "var"},
                 name,
             )
 
             cls._check_number(params["mean"], f"{name}.mean")
             cls._check_number(
-                params["variance"],
-                f"{name}.variance",
+                params["var"],
+                f"{name}.var",
                 min_value=0,
             )
 
@@ -86,7 +86,7 @@ class Config:
             raise ValueError(f"{name}: распределение должно быть normal или uniform")
 
     @classmethod
-    def from_dict(cls, data: Any) -> "Config":
+    def from_dict(cls, data: Any) -> "ModelConfig":
         cls._check_keys(
             data,
             {"T", "init", "noise", "jumps"},
@@ -105,7 +105,7 @@ class Config:
         )
 
         groups = (
-            ("b", range(8), 0, None),
+            ("b", range(7), 0, None),
             ("phi", range(7), 0, 1),
             ("kappa", range(1, 3), None, None),
         )
@@ -170,18 +170,29 @@ class Config:
 
         times = self.jumps["times"]
 
-        if not isinstance(times, list) or len(times) != 2:
-            raise ValueError("jumps.times: необходимо указать два момента времени")
+        self._check_keys(
+            times,
+            {"delta_kappa_1", "delta_kappa_2"},
+            "jumps.times",
+        )
 
-        for t in times:
-            if type(t) is not int or not 0 <= t < self.T:
+        for key, moments in times.items():
+            if not isinstance(moments, list) or len(moments) != 2:
                 raise ValueError(
-                    f"jumps.times: моменты должны быть целыми "
-                    f"числами от 0 до {self.T - 1}"
+                    f"jumps.times.{key}: необходимо указать два момента времени"
                 )
 
-        if times[0] == times[1]:
-            raise ValueError("jumps.times: моменты скачков должны различаться")
+            for t in moments:
+                if type(t) is not int or not 0 <= t < self.T:
+                    raise ValueError(
+                        f"jumps.times.{key}: моменты должны быть целыми "
+                        f"числами от 0 до {self.T - 1}"
+                    )
+
+            if moments[0] == moments[1]:
+                raise ValueError(
+                    f"jumps.times.{key}: моменты скачков должны различаться"
+                )
 
         delta_kappa = self.jumps["delta_kappa"]
 
